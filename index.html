@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aroma Vault — Perfume Catalogue</title>
-<meta name="claude:search" content="Aroma Vault is a perfume catalogue website. A black and gold entrance with a framed bottle leads to a paper-coloured catalogue where each bottle sits in a thin frame with a small cap tab, echoing the logo. Visitors search by name, brand or scent note, open a perfume to see photos, size, price and notes, and order by WhatsApp, Instagram or TikTok.">
-<meta name="description" content="Browse the Aroma Vault perfume catalogue. Search fragrances, view photographs, sizes, prices and scent notes, and order by WhatsApp, Instagram or TikTok.">
+<meta name="claude:search" content="Aroma Vault is a perfume catalogue website. A black and gold entrance with a framed bottle leads to a paper-coloured catalogue where each bottle sits in a thin frame with a small cap tab, echoing the logo. Visitors search by name, brand or scent note, open a perfume to see photos, size, price and notes, and add them to a cart and send the order by WhatsApp.">
+<meta name="description" content="Browse the Aroma Vault perfume catalogue. Search fragrances, view photographs, sizes, prices and scent notes, and add them to a cart and send the order by WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -191,6 +191,64 @@ dd{margin:0}
 @media (max-width:819px){.extras{grid-template-columns:1fr;margin-top:56px}}
 .soc{display:inline-flex;align-items:center;gap:10px}.soc svg{width:18px;height:18px;flex:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* cart & checkout */
+:root{--err:#B3402F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--err:#E58A77}}
+:root[data-theme="dark"]{--err:#E58A77}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:100;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);animation:slidein .3s cubic-bezier(.2,.6,.2,1)}
+@keyframes slidein{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.cart-head h2{font-size:1.4rem;letter-spacing:.03em}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);transition:border-color .25s}
+.icon-btn:hover{border-color:var(--gold)}
+.cart-body{flex:1;overflow-y:auto;padding:0 24px;display:flex;flex-direction:column}
+.cart .btn{width:100%}
+.cart .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ci{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ci img{width:68px;aspect-ratio:4/5;object-fit:cover;background:var(--surface)}
+.ci h3{font-size:1.1rem;line-height:1.3;letter-spacing:.02em}
+.ci .sub{color:var(--muted);font-size:14px}
+.ci-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.qty{display:inline-flex;border:1px solid var(--line)}
+.qty button{width:36px;height:36px;display:grid;place-items:center;font-size:18px;line-height:1;transition:color .2s}
+.qty button:hover{color:var(--gold)}
+.qty span{min-width:34px;display:grid;place-items:center;font-size:15px}
+.ci-rm,.back-link{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);margin-top:8px;padding-bottom:1px;transition:color .2s}
+.ci-rm:hover,.back-link:hover{color:var(--ink)}
+.back-link{font-size:15px;color:var(--ink);border-color:var(--ink);margin:22px 0 26px;align-self:flex-start}
+.cart-foot{position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.tot b{font:400 1.35rem var(--display)}
+.cart-empty{padding:64px 0;text-align:center;color:var(--muted)}
+.cart-empty .btn{margin-top:18px}
+#ckForm{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.field{margin:0 0 22px;border:0;padding:0;min-width:0}
+.field label,.field legend{display:block;font-size:14px;color:var(--muted);margin:0 0 8px;padding:0}
+.field input[type=text],.field input[type=tel],.field textarea{width:100%;font:400 16px/1.5 var(--sans);color:var(--ink);background:none;border:1px solid var(--line);border-radius:0;padding:13px 14px;transition:border-color .25s}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--gold)}
+.field [aria-invalid="true"]{border-color:var(--err)}
+.field .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:14px 16px;margin:0 0 8px;color:var(--ink);font-size:16px;cursor:pointer;transition:border-color .2s}
+.opt:has(input:checked){border-color:var(--gold)}
+.opt input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--gold)}
+.opt small{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.opt.off{opacity:.5;cursor:not-allowed}
+.err{color:var(--err);font-size:14px;margin:0 0 14px;min-height:0}
+.err:empty{display:none}
+.sum{list-style:none;margin:0 0 20px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.sum li{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.sum small{color:var(--muted);font-size:13px}
+.sum .st{font-weight:500;padding-top:10px}
+.done{padding:48px 0 32px;display:flex;flex-direction:column;gap:16px}
+.done h3{font-size:1.6rem;letter-spacing:.02em}
+.done p{margin:0;color:var(--muted)}
+.done .text-link{align-self:flex-start;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:110;transform:translate(-50%,20px);background:#000;color:var(--k-ink);border:1px solid var(--k-gold);padding:12px 18px;font-size:14px;display:flex;gap:18px;align-items:center;max-width:calc(100% - 32px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast button{color:var(--k-gold);border-bottom:1px solid var(--k-gold);white-space:nowrap}
+@media (max-width:819px){.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -201,7 +259,7 @@ dd{margin:0}
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
-      <a class="nav-order" id="navOrder" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <button class="nav-order" id="navCart" type="button">Cart (<span id="cartCount">0</span>)</button>
     </nav>
   </div>
 </header>
@@ -256,6 +314,16 @@ dd{margin:0}
   </div>
   <div class="copy">&copy; <span id="yr"></span> Aroma Vault</div>
 </div></footer>
+
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart-head">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="data">{
  "site": {
@@ -584,7 +652,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WA = text => `https://wa.me/${C.whatsapp}${text?'?text='+encodeURIComponent(text):''}`;
 const IG = `https://www.instagram.com/${C.instagram}/`, TT = `https://www.tiktok.com/@${C.tiktok}`;
-const orderLink = p => WA(`Hello Aroma Vault, I would like to order ${p.name}${p.price?' ('+p.price+')':''}.`);
 const MSG = 'Hello Aroma Vault, I would like to place an order.';
 const GENDER = {men:'Men’s', women:'Women’s', unisex:'Unisex'};
 const state = {q:'', gender:'', brand:'', concentration:''};
@@ -634,13 +701,13 @@ function renderDetail(p){
       <div><span class="tab"></span><div class="frame"><div class="d-main"><img id="dMain" src="${p.images[0]}" alt="${esc(p.name)}${p.brand?' by '+esc(p.brand):''}">${p.images.length>1?'<button class="g-btn prev" data-dir="-1" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="g-btn next" data-dir="1" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button><span class="g-count" id="gCount">1 / '+p.images.length+'</span>':''}</div></div>${thumbs}</div>
       <div class="d-info"><h1>${esc(p.name)}</h1>${p.brand?`<p class="d-brand">${esc(p.brand)}</p>`:''}
         ${p.price?`<p class="d-price">${esc(p.price)}</p>`:''}
-        <div class="order"><a class="btn" href="${orderLink(p)}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <div class="order"><button class="btn" type="button" data-add="${p.slug}">Add to Cart</button>
           <a class="btn ghost" href="${IG}" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="${TT}" target="_blank" rel="noopener">TikTok</a></div>
         ${p.description?`<p>${esc(p.description)}</p>`:''}
         <dl>${rows.map(([a,b])=>`<div class="dl-row"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
     </div>
     <div class="extras">${(SITE.extras||[]).map(g=>`<img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async">`).join('')}</div>
-    <div class="mbar"><div><strong>${esc(p.name)}</strong><br>${p.price?esc(p.price):''}</div><a class="btn" href="${orderLink(p)}" target="_blank" rel="noopener">Order</a></div>`;
+    <div class="mbar"><div><strong>${esc(p.name)}</strong><br>${p.price?esc(p.price):''}</div><button class="btn" type="button" data-add="${p.slug}">Add to Cart</button></div>`;
   document.title = `${p.name} — Aroma Vault`;
   document.querySelector('meta[name=description]').content = `${p.name}${p.brand?' by '+p.brand:''}${p.size?', '+p.size:''}${p.price?', '+p.price:''}. View photographs and notes at Aroma Vault.`;
 }
@@ -697,7 +764,216 @@ $('featuredGrid').innerHTML = P.filter(p=>p.featured).map(card).join('');
 $('featured').hidden = !P.some(p=>p.featured);
 $('yr').textContent = new Date().getFullYear();
 $('contactList').innerHTML = `<li><a class="soc" href="${WA(MSG)}" target="_blank" rel="noopener" aria-label="WhatsApp ${C.phone}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/><path fill="currentColor" d="M9.3 7.6c.3-.3.7-.2.9.1l.7 1.5c.1.3 0 .5-.2.7l-.5.6c.6 1.2 1.6 2.1 2.8 2.8l.6-.6c.2-.2.5-.3.8-.1l1.4.8c.3.2.4.5.2.9-.4 1-1.3 1.5-2.4 1.3-2.7-.6-4.6-2.7-5.1-5.1-.1-.9.2-1.8.8-2.2z"/></svg>${C.phone}</a></li><li><a class="soc" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram @${C.instagram}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>@${C.instagram}</a></li><li><a class="soc" href="${TT}" target="_blank" rel="noopener" aria-label="TikTok @${C.tiktok}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.3 1.7 4 4 4.2v3.1c-1.5 0-2.9-.4-4-1.2v6.2c0 3.2-2.5 5.7-5.7 5.7S5.2 18.5 5.2 15.3s2.5-5.7 5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3z"/></svg>@${C.tiktok}</a></li><li><a class="soc" href="${C.maps}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg>Our store</a></li>`;
-$('navOrder').href = $('heroOrder').href = WA(MSG);
+$('heroOrder').href = WA(MSG);
+
+/* ---------- cart & checkout ---------- */
+const CART_KEY = 'aromavault.cart';
+const PAY = ['eSewa','Fonepay','Cash on Delivery'];
+const priceNum = s => { const n = parseInt(String(s||'').replace(/[^\d]/g,''),10); return Number.isFinite(n) ? n : 0; };
+const money = n => 'NPR ' + n.toLocaleString('en-US');
+const prod = slug => P.find(p=>p.slug===slug);
+const lineTotal = (p,q) => priceNum(p.price) ? money(priceNum(p.price)*q) : (p.price||'—');
+let cart = [];
+try {
+  const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  if (Array.isArray(raw)) cart = raw.filter(i=>i && prod(i.slug) && Number.isFinite(i.qty)).map(i=>({slug:i.slug, qty:Math.min(99,Math.floor(i.qty))})).filter(i=>i.qty>=1);
+} catch(e){}
+const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){} };
+const cartCount = () => cart.reduce((s,i)=>s+i.qty,0);
+const cartTotal = () => cart.reduce((s,i)=>s+priceNum(prod(i.slug).price)*i.qty,0);
+const cartEl = $('cart'), overlayEl = $('cartOverlay'), bodyEl = $('cartBody'), toastEl = $('toast');
+const ck = {name:'', phone:'', addr:'', area:'', pay:''};
+let view = 'cart', lastFocus = null, toastTimer, waUrl = '';
+const updateBadge = () => { $('cartCount').textContent = cartCount(); };
+
+function addToCart(slug){
+  const it = cart.find(i=>i.slug===slug);
+  if (it) it.qty = Math.min(99, it.qty+1); else cart.push({slug, qty:1});
+  saveCart(); updateBadge();
+  if (!cartEl.hidden) render();
+  toast(`${prod(slug).name} added to cart`);
+}
+function setQty(slug, d){
+  const it = cart.find(i=>i.slug===slug); if (!it) return;
+  it.qty = Math.min(99, it.qty + d);
+  if (it.qty < 1) cart = cart.filter(i=>i!==it);
+  saveCart(); updateBadge(); render();
+}
+function removeItem(slug){ cart = cart.filter(i=>i.slug!==slug); saveCart(); updateBadge(); render(); }
+function toast(msg){
+  toastEl.innerHTML = `<span>${esc(msg)}</span><button type="button" data-act="open">View cart</button>`;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3400);
+}
+
+function rowHtml(i){
+  const p = prod(i.slug);
+  const sub = [p.brand, p.size].filter(Boolean).map(esc).join(' · ');
+  return `<div class="ci"><img src="${p.images[0]}" alt="" width="68" height="85">
+    <div><h3>${esc(p.name)}</h3><div class="sub">${sub}</div>
+      <div class="ci-row">
+        <div class="qty" role="group" aria-label="Quantity for ${esc(p.name)}">
+          <button type="button" data-act="dec" data-slug="${p.slug}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button type="button" data-act="inc" data-slug="${p.slug}" aria-label="Increase quantity">+</button>
+        </div>
+        <strong>${esc(lineTotal(p,i.qty))}</strong>
+      </div>
+      <button class="ci-rm" type="button" data-act="rm" data-slug="${p.slug}">Remove</button>
+    </div></div>`;
+}
+function renderCart(){
+  if (!cart.length){
+    bodyEl.innerHTML = '<div class="cart-empty"><p>Your cart is empty.</p><button class="btn" type="button" data-act="shop">Browse the collection</button></div>';
+    return;
+  }
+  bodyEl.innerHTML = `<div>${cart.map(rowHtml).join('')}</div>
+    <div class="cart-foot"><div class="tot"><span>Subtotal</span><b>${money(cartTotal())}</b></div>
+    <button class="btn" type="button" data-act="checkout">Checkout</button></div>`;
+}
+function renderCheckout(){
+  const items = cart.map(i=>{ const p = prod(i.slug); return `<li><span>${esc(p.name)} <small>× ${i.qty}</small></span><span>${esc(lineTotal(p,i.qty))}</span></li>`; }).join('');
+  const inValley = ck.area === 'in';
+  const radio = v => {
+    const cod = v === 'Cash on Delivery', off = cod && !inValley;
+    return `<label class="opt${off?' off':''}"><input type="radio" name="pay" value="${v}"${ck.pay===v?' checked':''}${off?' disabled':''}>${v}${cod?'<small>Inside valley only</small>':''}</label>`;
+  };
+  bodyEl.innerHTML = `<form id="ckForm" novalidate>
+    <button type="button" class="back-link" data-act="back">Back to cart</button>
+    <div class="field"><label for="ckName">Full name</label><input type="text" id="ckName" autocomplete="name" value="${esc(ck.name)}"></div>
+    <div class="field"><label for="ckPhone">Contact number</label><input type="tel" id="ckPhone" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" value="${esc(ck.phone)}"></div>
+    <div class="field"><label for="ckAddr">Delivery address</label><textarea id="ckAddr" rows="3" autocomplete="street-address" placeholder="Area, street, landmark, city">${esc(ck.addr)}</textarea></div>
+    <fieldset class="field"><legend>Delivery area</legend>
+      <label class="opt"><input type="checkbox" id="areaIn"${inValley?' checked':''}>Inside Valley<small>Kathmandu, Lalitpur, Bhaktapur</small></label>
+      <label class="opt"><input type="checkbox" id="areaOut"${ck.area==='out'?' checked':''}>Outside Valley</label>
+    </fieldset>
+    <fieldset class="field"><legend>Payment method</legend>${PAY.map(radio).join('')}</fieldset>
+    <ul class="sum">${items}<li class="st"><span>Subtotal</span><span>${money(cartTotal())}</span></li></ul>
+    <p class="err" id="ckErr" role="alert"></p>
+    <button class="btn" type="submit">Send order on WhatsApp</button>
+  </form>`;
+}
+function renderDone(){
+  bodyEl.innerHTML = `<div class="done"><h3>Send your order</h3>
+    <p>WhatsApp should have opened with your order and details filled in. Tap Send there to place the order.</p>
+    <a class="btn" href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp again</a>
+    <button class="text-link" type="button" data-act="clear">Clear cart and close</button>
+    <button class="text-link" type="button" data-act="back">Back to cart</button></div>`;
+}
+function render(){
+  if (!cart.length && view !== 'done') view = 'cart';
+  $('cartTitle').textContent = {cart:'Your cart', checkout:'Checkout', done:'Order ready'}[view];
+  ({cart:renderCart, checkout:renderCheckout, done:renderDone})[view]();
+}
+function openCart(){
+  lastFocus = document.activeElement; view = 'cart'; toastEl.classList.remove('show');
+  cartEl.hidden = overlayEl.hidden = false;
+  document.body.style.overflow = 'hidden';
+  render(); $('cartClose').focus();
+}
+function closeCart(){
+  cartEl.hidden = overlayEl.hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+function syncArea(){
+  $('areaIn').checked = ck.area === 'in';
+  $('areaOut').checked = ck.area === 'out';
+  const cod = bodyEl.querySelector('input[value="Cash on Delivery"]'), ok = ck.area === 'in';
+  cod.disabled = !ok; cod.closest('.opt').classList.toggle('off', !ok);
+  if (!ok && ck.pay === 'Cash on Delivery'){ ck.pay = ''; cod.checked = false; }
+}
+function validate(){
+  const errs = [];
+  const digits = ck.phone.replace(/[\s\-()]/g, '');
+  if (ck.name.trim().length < 2) errs.push(['#ckName', 'Please enter your full name.', true]);
+  if (!/^\+?\d{7,15}$/.test(digits)) errs.push(['#ckPhone', 'Please enter a valid contact number.', true]);
+  if (ck.addr.trim().length < 5) errs.push(['#ckAddr', 'Please enter your delivery address.', true]);
+  if (!ck.area) errs.push(['#areaIn', 'Please choose Inside Valley or Outside Valley.', false]);
+  if (!ck.pay) errs.push(['input[name="pay"]:not(:disabled)', 'Please choose a payment method.', false]);
+  else if (ck.pay === 'Cash on Delivery' && ck.area !== 'in') errs.push(['input[name="pay"]:not(:disabled)', 'Cash on Delivery is available inside the valley only.', false]);
+  return errs;
+}
+function buildOrder(){
+  const lines = cart.map((i,n)=>{
+    const p = prod(i.slug), u = priceNum(p.price);
+    return `${n+1}. ${p.name}${p.size?' ('+p.size+')':''} - ${i.qty} x ${p.price||'price on request'}${u?' = '+money(u*i.qty):''}`;
+  });
+  return [
+    'Hello Aroma Vault, I would like to place an order.', '',
+    '*Order*', ...lines, '',
+    `*Subtotal:* ${money(cartTotal())}`, '',
+    '*Customer details*',
+    `Name: ${ck.name.trim()}`,
+    `Contact number: ${ck.phone.trim()}`,
+    `Address: ${ck.addr.trim().replace(/\s*\n+\s*/g, ', ')}`,
+    `Delivery area: ${ck.area === 'in' ? 'Inside Valley' : 'Outside Valley'}`,
+    `Payment method: ${ck.pay}`
+  ].join('\n');
+}
+
+bodyEl.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, slug = b.dataset.slug;
+  if (act === 'inc' || act === 'dec'){
+    setQty(slug, act === 'inc' ? 1 : -1);
+    const again = bodyEl.querySelector(`[data-act="${act}"][data-slug="${slug}"]`); (again || $('cartClose')).focus();
+  } else if (act === 'rm'){ removeItem(slug); $('cartClose').focus(); }
+  else if (act === 'checkout'){ view = 'checkout'; render(); bodyEl.scrollTop = 0; $('ckName').focus(); }
+  else if (act === 'back'){ view = 'cart'; render(); bodyEl.scrollTop = 0; }
+  else if (act === 'clear'){ cart = []; saveCart(); updateBadge(); view = 'cart'; closeCart(); }
+  else if (act === 'shop'){
+    closeCart();
+    if (location.hash === '#shop') $('shop').scrollIntoView(); else location.hash = 'shop';
+  }
+});
+bodyEl.addEventListener('input', e=>{
+  const t = e.target;
+  if (t.id === 'ckName') ck.name = t.value; else if (t.id === 'ckPhone') ck.phone = t.value; else if (t.id === 'ckAddr') ck.addr = t.value;
+  if (t.hasAttribute('aria-invalid')) t.removeAttribute('aria-invalid');
+});
+bodyEl.addEventListener('change', e=>{
+  const t = e.target;
+  if (t.id === 'areaIn' || t.id === 'areaOut'){ ck.area = t.checked ? (t.id === 'areaIn' ? 'in' : 'out') : ''; syncArea(); }
+  else if (t.name === 'pay') ck.pay = t.value;
+});
+bodyEl.addEventListener('submit', e=>{
+  e.preventDefault();
+  bodyEl.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+  const errs = validate(), box = $('ckErr');
+  if (errs.length){
+    box.innerHTML = errs.map(x=>esc(x[1])).join('<br>');
+    errs.forEach(x=>{ const el = bodyEl.querySelector(x[0]); if (el && x[2]) el.setAttribute('aria-invalid', 'true'); });
+    const first = bodyEl.querySelector(errs[0][0]); if (first) first.focus();
+    return;
+  }
+  waUrl = WA(buildOrder());
+  window.open(waUrl, '_blank', 'noopener');
+  view = 'done'; render(); bodyEl.scrollTop = 0;
+});
+
+document.addEventListener('click', e=>{
+  const a = e.target.closest('[data-add]'); if (!a) return;
+  addToCart(a.dataset.add);
+  if (!a.dataset.t) a.dataset.t = a.textContent;
+  a.textContent = 'Added ✓'; clearTimeout(a._t); a._t = setTimeout(()=>{ a.textContent = a.dataset.t; }, 1400);
+});
+toastEl.addEventListener('click', e=>{ if (e.target.closest('[data-act="open"]')){ toastEl.classList.remove('show'); openCart(); } });
+$('navCart').addEventListener('click', ()=>{ $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded','false'); openCart(); });
+$('cartClose').addEventListener('click', closeCart);
+overlayEl.addEventListener('click', closeCart);
+cartEl.addEventListener('keydown', e=>{ if (e.key.startsWith('Arrow')) e.stopPropagation(); });
+document.addEventListener('keydown', e=>{
+  if (cartEl.hidden) return;
+  if (e.key === 'Escape'){ closeCart(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...cartEl.querySelectorAll('button,a[href],input,textarea')].filter(x=>!x.disabled && x.getClientRects().length);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length-1];
+  if (!cartEl.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+updateBadge();
 renderFilters(); renderShop(); route();
 </script>
 </body>
